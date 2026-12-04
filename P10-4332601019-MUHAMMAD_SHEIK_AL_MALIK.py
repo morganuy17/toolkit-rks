@@ -96,3 +96,43 @@ def menu_hash():
 
     print("SHA-256:", hasil[:16])
 
+# ----------------------------------------------------------
+# Fitur 3: Analisis Log (hitung_gagal)
+# ----------------------------------------------------------
+def hitung_gagal(log):
+    jumlah_gagal = 0
+    for baris in log:
+        teks = baris.lower()
+        if "failed" in teks or "gagal" in teks or "failure" in teks:
+            jumlah_gagal += 1
+    return jumlah_gagal
+
+
+def hitung_error(log):
+    jumlah_error = 0
+    for baris in log:
+        if "error" in baris.lower():
+            jumlah_error += 1
+    return jumlah_error
+
+
+def menu_analisis_log():
+    try:
+        with open(BERKAS_LOG, "r", encoding="utf-8") as f:
+            baris_log = f.readlines()
+
+        total_baris = len(baris_log)
+        total_gagal = hitung_gagal(baris_log)
+        total_error = hitung_error(baris_log)
+
+        print("Berkas log      :", BERKAS_LOG)
+        print("Total baris log :", total_baris)
+        print("Percobaan gagal :", total_gagal)
+        print("Jumlah error    :", total_error)
+
+    except FileNotFoundError:
+        print("Berkas", BERKAS_LOG, "tidak ditemukan. Analisis log dilewati.")
+
+    except PermissionError:
+        print("Tidak memiliki izin untuk membaca berkas", BERKAS_LOG)
+
