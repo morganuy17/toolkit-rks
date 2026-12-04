@@ -136,3 +136,32 @@ def menu_analisis_log():
     except PermissionError:
         print("Tidak memiliki izin untuk membaca berkas", BERKAS_LOG)
 
+# ----------------------------------------------------------
+# Fitur 4: Cek Integritas Berkas (Fungsi Pekan IX)
+# ----------------------------------------------------------
+def hitung_sha256(nama_berkas):
+    with open(nama_berkas, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def menu_integritas():
+    try:
+        hash_sekarang = hitung_sha256(BERKAS_CONFIG)
+
+        with open(BERKAS_BASELINE, "r", encoding="utf-8") as f:
+            baseline = f.read().strip()
+
+        print("Hash sekarang :", hash_sekarang[:16])
+        print("Hash baseline :", baseline[:16])
+
+        if hash_sekarang == baseline:
+            print("Status: Berkas tidak berubah.")
+        else:
+            print("PERINGATAN: Integritas berkas berubah!")
+
+    except FileNotFoundError as e:
+        print("Berkas tidak ditemukan:", e.filename)
+
+    except PermissionError:
+        print("Tidak memiliki izin untuk membaca berkas.")
+
