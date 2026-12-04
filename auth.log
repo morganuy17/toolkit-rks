@@ -1,0 +1,8 @@
+Dec  4 08:12:01 server-rks sshd[1021]: Accepted password for sheik from 192.168.1.10 port 51234 ssh2
+Dec  4 08:14:22 server-rks sshd[1025]: Failed password for root from 10.10.12.45 port 43210 ssh2
+Dec  4 08:14:25 server-rks sshd[1025]: Failed password for root from 10.10.12.45 port 43210 ssh2
+Dec  4 08:14:29 server-rks sshd[1025]: Failed password for invalid user admin from 10.10.12.45 port 43210 ssh2
+Dec  4 08:15:10 server-rks sshd[1030]: Accepted publickey for ubuntu from 192.168.1.15 port 49821 ssh2
+Dec  4 08:20:05 server-rks sudo: pam_unix(sudo:auth): authentication failure; logname=sheik uid=1000 tty=/dev/pts/0 ruser=sheik rhost=  user=root
+Dec  4 08:21:44 server-rks sshd[1042]: Failed password for invalid user guest from 172.16.0.99 port 60112 ssh2
+Dec  4 08:25:19 server-rks sshd[1050]: Accepted password for sheik from 192.168.1.10 port 51290 ssh2
