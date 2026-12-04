@@ -165,3 +165,15 @@ def menu_integritas():
     except PermissionError:
         print("Tidak memiliki izin untuk membaca berkas.")
 
+# ----------------------------------------------------------
+# Penyimpanan Laporan Saat Keluar
+# ----------------------------------------------------------
+def tulis_laporan(nama_berkas, ports):
+    try:
+        with open(nama_berkas, "w", encoding="utf-8") as f:
+            for port in ports:
+                f.write("port " + str(port) + "\n")
+        return True
+    except OSError as e:
+        print("Gagal menulis laporan ke", nama_berkas, ":", e)
+        return False
