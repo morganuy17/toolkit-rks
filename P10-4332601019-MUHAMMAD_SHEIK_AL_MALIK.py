@@ -177,3 +177,49 @@ def tulis_laporan(nama_berkas, ports):
     except OSError as e:
         print("Gagal menulis laporan ke", nama_berkas, ":", e)
         return False
+
+# ==========================================================
+# 4. Program Utama (Menu CLI)
+# ==========================================================
+def main():
+    ports = muat_port(BERKAS_PORTS)
+    print("Data port dimuat:", ports)
+
+    while True:
+        print()
+        print("=" * 15 + " TOOLKIT RKS " + "=" * 15)
+        print("1. Cek port")
+        print("2. Hash teks")
+        print("3. Analisis log")
+        print("4. Cek integritas berkas")
+        print("0. Keluar")
+
+        pilih = input("Pilih menu [1/2/3/4/0]: ").strip()
+
+        if pilih == "1":
+            menu_cek_port(ports)
+
+        elif pilih == "2":
+            menu_hash()
+
+        elif pilih == "3":
+            menu_analisis_log()
+
+        elif pilih == "4":
+            menu_integritas()
+
+        elif pilih == "0":
+            if tulis_laporan(BERKAS_LAPORAN, ports):
+                print("Laporan berhasil ditulis ke", BERKAS_LAPORAN)
+            print("Program selesai. Sampai jumpa.")
+            break
+
+        else:
+            print("Pilihan", pilih, "tidak dikenal.")
+
+
+# ==========================================================
+# 5. Titik Mulai Program
+# ==========================================================
+if __name__ == "__main__":
+    main()
