@@ -82,3 +82,17 @@ def menu_cek_port(ports):
     except ValueError:
         print("Port harus berupa angka.")
 
+# ----------------------------------------------------------
+# Fitur 2: Hash Teks SHA-256
+# ----------------------------------------------------------
+def hash_teks(teks):
+    hasil = hashlib.sha256(teks.encode()).hexdigest()
+    return hasil
+
+
+def menu_hash():
+    teks = input("Masukkan teks: ")
+    hasil = hash_teks(teks)
+
+    print("SHA-256:", hasil[:16])
+
